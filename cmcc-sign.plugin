@@ -1,0 +1,16 @@
+#!name=中国移动签到
+#!desc=打开中国移动 App 签到页自动捕获 CK，每日 08:05 自动签到
+#!author=TG@ZenMoFiShi
+#!date=2026-12-23
+
+[Script]
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\//i then script("https://raw.githubusercontent.com/xlp000/Loon/main/cmcc_sign.js?v=loon1") with requires_body=false, tag="移动-CK获取1"
+response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\//i then script("https://raw.githubusercontent.com/xlp000/Loon/main/cmcc_sign.js?v=loon1") with requires_body=false, tag="移动-CK获取2"
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/i then script("https://raw.githubusercontent.com/xlp000/Loon/main/cmcc_sign.js?v=loon1") with requires_body=true, tag="移动-CK获取3"
+response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/i then script("https://raw.githubusercontent.com/xlp000/Loon/main/cmcc_sign.js?v=loon1") with requires_body=true, tag="移动-CK获取4"
+request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/i then script("https://raw.githubusercontent.com/xlp000/Loon/main/cmcc_sign.js?v=loon1") with requires_body=true, tag="移动-CK获取5"
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/i then script("https://raw.githubusercontent.com/xlp000/Loon/main/cmcc_sign.js?v=loon1") with requires_body=true, tag="移动-CK获取6"
+cron "5 8 * * *" then script("https://raw.githubusercontent.com/xlp000/Loon/main/cmcc_sign.js?v=loon1") with tag="中国移动签到", timeout=120
+
+[MITM]
+hostname = wx.10086.cn, client.app.coc.10086.cn
