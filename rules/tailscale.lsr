@@ -1,0 +1,3 @@
+# Tailscale official servers (coordination, login, DERP relays)
+# Do not add ts.net here, it is tailnet-internal MagicDNS.
+DOMAIN-SUFFIX,tailscale.com
