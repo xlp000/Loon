@@ -8,5 +8,6 @@
 | talkatone.lsr | talkatone |
 | turrit.lsr | turrit |
 | tailscale.lsr | 香港时延优选 |
+| calm.lsr | calm |
 
 订阅地址格式：https://raw.githubusercontent.com/xlp000/Loon/main/rules/<name>.lsr
